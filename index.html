@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="theme-color" content="#faf7f2" />
+  <meta name="msapplication-navbutton-color" content="#faf7f2" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Shehab &amp; Sohila — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1478,6 +1483,84 @@
       position: relative;
       border: 1px solid rgba(184, 148, 85, 0.28);
       box-shadow: 0 10px 28px rgba(95, 74, 42, 0.06), inset 0 0 0 6px rgba(255, 252, 246, 0.65);
+    }
+
+  
+    /* ========== FORCE FIXED LIGHT PALETTE (IGNORE PHONE DARK MODE) ========== */
+    :root, html, body {
+      color-scheme: light only !important;
+      forced-color-adjust: none !important;
+    }
+
+    *, *::before, *::after {
+      forced-color-adjust: none !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root, html, body {
+        color-scheme: light only !important;
+        background-color: #f3ede3 !important;
+        color: #473d31 !important;
+      }
+
+      .invitation-shell {
+        background-color: #faf7f2 !important;
+        color: #473d31 !important;
+      }
+
+      .hero-stage {
+        background-color: #f8f5ef !important;
+      }
+
+      .hero-eyebrow-ar,
+      .story-caption,
+      .guests-heading,
+      .closing-title,
+      .cd-num,
+      .cd-heading-ar,
+      .venue-title {
+        color: #a98648 !important;
+      }
+
+      .hero-couple-name,
+      .closing-names-en,
+      .date-day {
+        color: #8f6b2f !important;
+      }
+
+      .countdown-section,
+      .venue-section,
+      .guests-section,
+      .closing-section {
+        background-color: #fdfaf5 !important;
+        color: #473d31 !important;
+      }
+
+      .countdown-frame,
+      .closing-card,
+      .venue-royal-card {
+        background-color: #fdfaf4 !important;
+        color: #473d31 !important;
+      }
+
+      .guests-card {
+        background-color: #f6f1eb !important;
+        color: #473d31 !important;
+      }
+
+      .open-pill-btn {
+        background-color: rgba(247, 240, 224, 0.96) !important;
+        color: #6b542b !important;
+      }
+
+      .play-btn,
+      .vinyl-btn,
+      .copy-addr-btn,
+      .calendar-pill-btn,
+      .replay-btn {
+        background-color: #fffdf9 !important;
+        color: #8c6b32 !important;
+      }
     }
 
   </style>
