@@ -1666,6 +1666,118 @@
       -webkit-text-fill-color: #f7efe0 !important;
     }
 
+  
+    /* ========== SECRET OWNER PANEL (Hidden behind 5 taps on Sh&S crest) ========== */
+    .closing-crest {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .secret-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(46, 36, 24, 0.56);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .secret-backdrop.open {
+      display: flex;
+    }
+
+    .secret-modal {
+      width: 100%;
+      max-width: 340px;
+      background-image: linear-gradient(#fffdf9, #f7efe2) !important;
+      border: 1.6px solid rgba(184, 148, 85, 0.65);
+      border-radius: 22px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: 0 22px 54px rgba(42, 30, 14, 0.35);
+      direction: rtl;
+    }
+
+    .secret-modal h3 {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.55rem;
+      color: #8f6b2f !important;
+      -webkit-text-fill-color: #8f6b2f !important;
+      margin-bottom: 12px;
+    }
+
+    .secret-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.4px solid rgba(184, 148, 85, 0.58);
+      background: #fffdf9 !important;
+      color: #473d31 !important;
+      -webkit-text-fill-color: #473d31 !important;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      text-align: center;
+      direction: ltr;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .secret-input:focus {
+      border-color: #8f6b2f;
+      box-shadow: 0 0 0 3px rgba(184, 148, 85, 0.18);
+    }
+
+    .secret-btn-primary,
+    .secret-btn-secondary {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-family: 'Amiri', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      border: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .secret-btn-primary {
+      background-image: linear-gradient(110deg, #a88240, #cfb073, #9b7635) !important;
+      color: #fffdf9 !important;
+      -webkit-text-fill-color: #fffdf9 !important;
+      box-shadow: 0 8px 18px rgba(143, 107, 47, 0.28);
+    }
+
+    .secret-btn-secondary {
+      background-image: linear-gradient(#fffdf9, #f5ecde) !important;
+      border: 1.3px solid rgba(184, 148, 85, 0.55);
+      color: #8c6b32 !important;
+      -webkit-text-fill-color: #8c6b32 !important;
+    }
+
+    .secret-note {
+      font-family: 'Amiri', serif;
+      font-size: 0.92rem;
+      color: #6e604f !important;
+      -webkit-text-fill-color: #6e604f !important;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .secret-err {
+      font-family: 'Amiri', serif;
+      font-size: 0.95rem;
+      color: #9e3d3d !important;
+      -webkit-text-fill-color: #9e3d3d !important;
+      min-height: 22px;
+      margin-top: 4px;
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -1980,6 +2092,29 @@
     </button>
   </div>
 
+  
+  <!-- Secret Owner Modal (5 taps on Sh&S monogram OR Ctrl+Shift+S) -->
+  <div class="secret-backdrop" id="secretBackdrop" aria-hidden="true">
+    <div class="secret-modal" role="dialog" aria-label="لوحة التحكم الخاصة">
+      <h3>منطقة خاصة</h3>
+      <div id="secretAuthStep">
+        <input class="secret-input" id="secretPassInput" type="password" placeholder="أدخل كلمة السر" autocomplete="off" />
+        <button class="secret-btn-primary" id="secretUnlockBtn" type="button">دخول</button>
+        <div class="secret-err" id="secretErr"></div>
+      </div>
+
+      <div id="secretActionsStep" style="display:none;">
+        <button class="secret-btn-primary" id="secretRecordBtn" type="button">تسجيل وتحميل الفيديو (WebM)</button>
+        <button class="secret-btn-secondary" id="secretAutoScrollBtn" type="button">تشغيل العرض التلقائي الناعم</button>
+        <div class="secret-note">
+          زر «تسجيل وتحميل الفيديو» يعمل بسلاسة على متصفحات الكمبيوتر (Chrome / Edge). على الموبايل يمكنك استخدام «تشغيل العرض التلقائي الناعم».
+        </div>
+      </div>
+
+      <button class="secret-btn-secondary" id="secretCloseBtn" type="button" style="margin-top:12px;">إغلاق</button>
+    </div>
+  </div>
+
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -2254,6 +2389,147 @@
           }
         }, { passive: true });
       }
+
+
+      /* Secret Owner Panel (5 taps on Sh&S crest or Ctrl+Shift+S) */
+      const SECRET_CODE = 'SOHILA01080@@';
+      const secretBackdrop = document.getElementById('secretBackdrop');
+      const secretAuthStep = document.getElementById('secretAuthStep');
+      const secretActionsStep = document.getElementById('secretActionsStep');
+      const secretPassInput = document.getElementById('secretPassInput');
+      const secretUnlockBtn = document.getElementById('secretUnlockBtn');
+      const secretErr = document.getElementById('secretErr');
+      const secretCloseBtn = document.getElementById('secretCloseBtn');
+      const secretRecordBtn = document.getElementById('secretRecordBtn');
+      const secretAutoScrollBtn = document.getElementById('secretAutoScrollBtn');
+      const crestEl = document.querySelector('.closing-crest');
+
+      let crestTaps = 0;
+      let crestTapTimer = null;
+
+      function openSecretModal() {
+        secretErr.textContent = '';
+        secretPassInput.value = '';
+        secretAuthStep.style.display = 'block';
+        secretActionsStep.style.display = 'none';
+        secretBackdrop.classList.add('open');
+        secretBackdrop.setAttribute('aria-hidden', 'false');
+        setTimeout(() => secretPassInput.focus(), 120);
+      }
+
+      function closeSecretModal() {
+        secretBackdrop.classList.remove('open');
+        secretBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      if (crestEl) {
+        crestEl.addEventListener('click', () => {
+          crestTaps++;
+          clearTimeout(crestTapTimer);
+          if (crestTaps >= 5) {
+            crestTaps = 0;
+            openSecretModal();
+          } else {
+            crestTapTimer = setTimeout(() => { crestTaps = 0; }, 1600);
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          openSecretModal();
+        }
+      });
+
+      function checkSecretPass() {
+        if (secretPassInput.value.trim() === SECRET_CODE) {
+          secretErr.textContent = '';
+          secretAuthStep.style.display = 'none';
+          secretActionsStep.style.display = 'block';
+        } else {
+          secretErr.textContent = 'كلمة السر غير صحيحة';
+        }
+      }
+
+      secretUnlockBtn.addEventListener('click', checkSecretPass);
+      secretPassInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkSecretPass();
+      });
+      secretCloseBtn.addEventListener('click', closeSecretModal);
+      secretBackdrop.addEventListener('click', (e) => {
+        if (e.target === secretBackdrop) closeSecretModal();
+      });
+
+      /* Smooth Auto-Scroll Cinematic Presentation */
+      function runAutoShow(onComplete) {
+        closeSecretModal();
+        replayInvitation();
+        setTimeout(() => {
+          openInvitation();
+          setTimeout(() => {
+            const totalDist = document.documentElement.scrollHeight - window.innerHeight;
+            const duration = 22000;
+            const startTime = performance.now();
+            function step(now) {
+              const progress = Math.min(1, (now - startTime) / duration);
+              const eased = progress < 0.5
+                ? 2 * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+              window.scrollTo({ top: eased * totalDist, behavior: 'instant' });
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              } else if (typeof onComplete === 'function') {
+                setTimeout(onComplete, 1800);
+              }
+            }
+            requestAnimationFrame(step);
+          }, 3200);
+        }, 500);
+      }
+
+      secretAutoScrollBtn.addEventListener('click', () => runAutoShow());
+
+      /* Built-in Browser Tab Video Recorder & Auto-Download */
+      secretRecordBtn.addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || typeof MediaRecorder === 'undefined') {
+          showToast('التسجيل المباشر غير مدعوم في هذا المتصفح — جرّب Chrome على الكمبيوتر أو استخدم العرض التلقائي');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getDisplayMedia({
+            video: { frameRate: 30 },
+            audio: true
+          });
+          const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+            ? 'video/webm;codecs=vp9,opus'
+            : (MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '');
+          const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+          const chunks = [];
+          recorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+          };
+          recorder.onstop = () => {
+            stream.getTracks().forEach((t) => t.stop());
+            const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'shehab_sohila_wedding.webm';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            showToast('تم تحميل فيديو الدعوة بنجاح');
+          };
+          recorder.start();
+          runAutoShow(() => {
+            if (recorder.state !== 'inactive') recorder.stop();
+          });
+        } catch (err) {
+          showToast('تم إلغاء التسجيل');
+        }
+      });
 
       tickCountdown();
       setInterval(tickCountdown, 1000);
