@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shehab &amp; Sohila — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pearl-bg: #faf7f2;
+      --cream: #f5efe4;
+      --card-ivory: #fdfaf5;
+      --gold: #b89455;
+      --gold-light: #e2c897;
+      --gold-dark: #8c6b32;
+      --ink: #473d31;
+      --ink-soft: #6e604f;
+      --shadow-soft: 0 18px 46px rgba(95, 74, 42, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Amiri', 'Cormorant Garamond', serif;
+      background-color: #f3ede3;
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Main mobile-first luxury canvas wrapper */
+    .invitation-shell {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--pearl-bg);
+      box-shadow: 0 24px 80px rgba(70, 52, 28, 0.18);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ========== HERO + STAGE 1 RIBBON VEIL COVER (Images 1 & 2) ========== */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f8f5ef;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.06);
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), filter 1.4s ease;
+      filter: brightness(1.01) saturate(0.96);
+    }
+
+    .hero-stage.opened .hero-bg-img {
+      transform: scale(1);
+    }
+
+    /* Content inside the Gold Filigree Oval (Image 2) */
+    .hero-oval-content {
+      position: relative;
+      z-index: 2;
+      width: 58%;
+      max-width: 260px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 8px;
+      opacity: 0;
+      transform: scale(0.9) translateY(12px);
+      filter: blur(5px);
+      transition:
+        opacity 1.7s cubic-bezier(0.22, 1, 0.36, 1) 1.05s,
+        transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s,
+        filter 1.5s ease 1.05s;
+    }
+
+    .hero-stage.opened .hero-oval-content {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+
+    .hero-eyebrow-ar {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.65rem, 6vw, 2.15rem);
+      color: #a98648;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-couple-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.35rem, 8.6vw, 3.1rem);
+      color: #8f6b2f;
+      line-height: 1.08;
+      direction: ltr;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .hero-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.7rem;
+      color: #b89455;
+      margin: 2px 0;
+      line-height: 1;
+    }
+
+    .hero-date-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 120px;
+      margin: 14px auto 12px;
+    }
+
+    .hero-date-divider span.line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184, 148, 85, 0.65), transparent);
+    }
+
+    .hero-date-divider span.dot {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      background: #b89455;
+    }
+
+    .hero-date-ar {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.02rem, 3.8vw, 1.24rem);
+      font-weight: 700;
+      color: #5b4d3b;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-date-en {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.11em;
+      line-height: 1.55;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 5px;
+      direction: ltr;
+      max-width: 100%;
+      word-wrap: break-word;
+      text-align: center;
+    }
+
+    /* Scroll prompt inside hero after opened */
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #8c6b32;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.8s ease 1.5s;
+      pointer-events: none;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+    }
+
+    .hero-stage.opened .hero-scroll-hint {
+      opacity: 0.9;
+    }
+
+    .hero-scroll-hint svg {
+      width: 18px;
+      height: 18px;
+      animation: arrowBounce 1.9s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* ========== STAGE 1: SHEER ORGANZA VEIL & SATIN BOW COVER (Image 1) ========== */
+    .veil-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.1s ease 2.2s, visibility 1.1s 2.2s;
+    }
+
+    .hero-stage.opening .veil-cover,
+    .hero-stage.opened .veil-cover {
+      pointer-events: none;
+    }
+
+    .hero-stage.opened .veil-cover {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Left & Right pleated sheer organza halves */
+    .veil-half {
+      position: absolute;
+      top: -4%;
+      bottom: -4%;
+      width: 54%;
+      backdrop-filter: blur(2.5px);
+      -webkit-backdrop-filter: blur(2.5px);
+      transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.65s, opacity 1.6s ease 1.25s;
+      overflow: hidden;
+    }
+
+    .veil-left {
+      left: 0;
+      transform-origin: left center;
+      background:
+        repeating-linear-gradient(
+          98deg,
+          rgba(255, 253, 249, 0.58) 0px,
+          rgba(237, 228, 214, 0.42) 14px,
+          rgba(255, 255, 255, 0.74) 28px,
+          rgba(232, 222, 206, 0.36) 44px
+        );
+      box-shadow: inset -14px 0 28px rgba(184, 148, 85, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .veil-right {
+      right: 0;
+      transform-origin: right center;
+      background:
+        repeating-linear-gradient(
+          82deg,
+          rgba(255, 253, 249, 0.58) 0px,
+          rgba(237, 228, 214, 0.42) 14px,
+          rgba(255, 255, 255, 0.74) 28px,
+          rgba(232, 222, 206, 0.36) 44px
+        );
+      box-shadow: inset 14px 0 28px rgba(184, 148, 85, 0.14);
+      border-left: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-stage.opening .veil-left,
+    .hero-stage.opened .veil-left {
+      transform: translateX(-104%) skewX(11deg) scale(1.06);
+      opacity: 0;
+    }
+
+    .hero-stage.opening .veil-right,
+    .hero-stage.opened .veil-right {
+      transform: translateX(104%) skewX(-11deg) scale(1.06);
+      opacity: 0;
+    }
+
+    /* Radial gather glow behind bow */
+    .veil-gather-sheen {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 252, 246, 0.78) 0%, rgba(255, 250, 240, 0.22) 38%, transparent 66%);
+      transition: opacity 0.8s ease 0.25s;
+      pointer-events: none;
+    }
+
+    .hero-stage.opening .veil-gather-sheen,
+    .hero-stage.opened .veil-gather-sheen {
+      opacity: 0;
+    }
+
+    /* Satin Ribbon Horizontal Straps (Left & Right pull apart) */
+    .ribbon-strap {
+      position: absolute;
+      top: 50%;
+      width: 52%;
+      height: 18px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #fffdf9 0%, #ede1ce 45%, #d6c09d 85%, #fff9ef 100%);
+      box-shadow: 0 3px 10px rgba(96, 74, 40, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 1.7s cubic-bezier(0.4, 0, 0.2, 1) 0.35s, opacity 1.2s ease 0.55s;
+    }
+
+    .ribbon-strap.left {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .ribbon-strap.right {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .hero-stage.opening .ribbon-strap.left,
+    .hero-stage.opened .ribbon-strap.left {
+      transform: translateY(-50%) translateX(-105%);
+      opacity: 0;
+    }
+
+    .hero-stage.opening .ribbon-strap.right,
+    .hero-stage.opened .ribbon-strap.right {
+      transform: translateY(-50%) translateX(105%);
+      opacity: 0;
+    }
+
+    /* Interactive Luxury Satin Bow Button */
+    .bow-trigger {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      z-index: 12;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      width: min(320px, 84vw);
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      filter: drop-shadow(0 14px 26px rgba(88, 66, 36, 0.26));
+      animation: bowBreath 4.2s ease-in-out infinite;
+      transition:
+        transform 1.9s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.35s ease 0.55s,
+        filter 1.35s ease 0.35s;
+    }
+
+    .bow-real-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      transform-origin: center 38%;
+    }
+
+    .hero-stage.opening .bow-trigger,
+    .hero-stage.opened .bow-trigger {
+      animation: none;
+      transform: translate(-50%, -48%) scale(1.28);
+      opacity: 0;
+      filter: drop-shadow(0 28px 40px rgba(88, 66, 36, 0.08)) blur(4px);
+    }
+
+    @keyframes bowBreath {
+      0%, 100% { transform: translate(-50%, -44%) scale(1); }
+      50% { transform: translate(-50%, -45.5%) scale(1.025); }
+    }
+
+    .bow-trigger:hover {
+      transform: scale(1.045);
+    }
+
+    .bow-trigger svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .bow-loop-left, .bow-loop-right, .bow-tail-left, .bow-tail-right, .bow-knot {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease 0.2s;
+    }
+
+    .hero-stage.opening .bow-trigger,
+    .hero-stage.opened .bow-trigger {
+      animation: none;
+    }
+
+    .hero-stage.opening .bow-loop-left,
+    .hero-stage.opened .bow-loop-left {
+      transform: translate(-65px, -22px) rotate(-26deg) scale(0.92);
+      opacity: 0;
+    }
+
+    .hero-stage.opening .bow-loop-right,
+    .hero-stage.opened .bow-loop-right {
+      transform: translate(65px, -22px) rotate(26deg) scale(0.92);
+      opacity: 0;
+    }
+
+    .hero-stage.opening .bow-tail-left,
+    .hero-stage.opened .bow-tail-left {
+      transform: translate(-48px, 60px) rotate(18deg);
+      opacity: 0;
+    }
+
+    .hero-stage.opening .bow-tail-right,
+    .hero-stage.opened .bow-tail-right {
+      transform: translate(48px, 60px) rotate(-18deg);
+      opacity: 0;
+    }
+
+    .hero-stage.opening .bow-knot,
+    .hero-stage.opened .bow-knot {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+
+    @keyframes bowFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Bottom Pill Button "المسوا لفتح الدعوة" (Image 1) */
+    .open-pill-btn {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 14;
+      background: rgba(247, 240, 224, 0.94);
+      border: 1.5px solid rgba(184, 148, 85, 0.62);
+      color: #6b542b;
+      padding: 13px 34px;
+      border-radius: 999px;
+      font-family: 'Amiri', 'Aref Ruqaa', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(98, 76, 38, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      animation: pillPulse 2.8s ease-in-out infinite;
+      transition: opacity 0.45s ease, transform 0.45s ease, background 0.25s ease;
+    }
+
+    .open-pill-btn:hover {
+      background: #f5ebda;
+    }
+
+    .hero-stage.opening .open-pill-btn,
+    .hero-stage.opened .open-pill-btn {
+      opacity: 0;
+      transform: translateX(-50%) translateY(20px) scale(0.95);
+      animation: none;
+      pointer-events: none;
+    }
+
+    @keyframes pillPulse {
+      0%, 100% { box-shadow: 0 10px 26px rgba(98, 76, 38, 0.14), 0 0 0 0 rgba(184, 148, 85, 0.28); }
+      50% { box-shadow: 0 12px 30px rgba(98, 76, 38, 0.2), 0 0 0 10px rgba(184, 148, 85, 0); }
+    }
+
+    /* Floating White Rose Petals Canvas Layer */
+    #petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      width: 18px;
+      height: 14px;
+      border-radius: 75% 15% 75% 30%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f7efe2 65%, #e5d8c3 100%);
+      box-shadow: 0 3px 8px rgba(120, 95, 58, 0.14);
+      opacity: 0;
+      animation: petalFall linear forwards;
+    }
+
+    @keyframes petalFall {
+      0% { transform: translate(0, -30px) rotate(0deg) scale(0.8); opacity: 0; }
+      12% { opacity: 0.92; }
+      85% { opacity: 0.85; }
+      100% { transform: translate(var(--drift-x, 40px), 108vh) rotate(var(--rot, 240deg)) scale(1); opacity: 0; }
+    }
+
+    /* Subtle gold shimmer burst on bow click */
+    .spark-burst {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8dc 0%, #d9b466 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 40;
+      animation: sparkOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkOut {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+    }
+
+    /* ========== REVEAL ON SCROLL ========== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== SECTION 2: SCULPTED COUNTDOWN CARD (Image 3 top) ========== */
+    .countdown-section {
+      background: linear-gradient(180deg, #faf6ef 0%, #fdfaf4 100%);
+      padding: 36px 18px 34px;
+      border-top: 1px solid rgba(184, 148, 85, 0.25);
+      border-bottom: 1px solid rgba(184, 148, 85, 0.2);
+      direction: ltr;
+    }
+
+    .countdown-frame {
+      position: relative;
+      background: rgba(255, 253, 249, 0.88);
+      border-radius: 56px 14px 56px 14px;
+      border: 1.4px solid rgba(184, 148, 85, 0.48);
+      box-shadow: 0 12px 30px rgba(105, 82, 46, 0.08), inset 0 0 0 5px rgba(255, 252, 246, 0.8), inset 0 0 0 6px rgba(184, 148, 85, 0.24);
+      padding: 26px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      text-align: center;
+    }
+
+    .cd-cell {
+      position: relative;
+      padding: 4px 6px;
+    }
+
+    .cd-cell:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 14%;
+      bottom: 14%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(184, 148, 85, 0.42), transparent);
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.95rem, 7vw, 2.55rem);
+      font-weight: 600;
+      color: #a98648;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    .cd-arrived {
+      display: none;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--gold-dark);
+      padding: 12px 0;
+    }
+
+    /* ========== SECTION 3: OVAL GOLD PHOTO FRAME ON PEARL SILK (Image 3 bottom) ========== */
+    .pearl-photo-section {
+      position: relative;
+      padding: 64px 20px 58px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .pearl-photo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      filter: brightness(1.04) saturate(0.92);
+    }
+
+    .pearl-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(250, 246, 239, 0.36) 0%, rgba(255, 252, 246, 0.14) 50%, rgba(250, 246, 239, 0.48) 100%);
+    }
+
+    .oval-frame-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .oval-gold-ring {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 3.95;
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(145deg, #e7d1a3 0%, #b89455 45%, #f0dfc0 72%, #9a7638 100%);
+      box-shadow: 0 22px 48px rgba(86, 65, 34, 0.24), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .oval-photo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #fffdf9, #ece2d1);
+      border: 2px solid rgba(255, 250, 240, 0.8);
+    }
+
+    .oval-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 38%, rgba(255, 253, 248, 0.96), rgba(235, 224, 206, 0.92));
+    }
+
+    .photo-fallback.active {
+      display: flex;
+    }
+
+    .photo-fallback .monogram {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      color: #a98648;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .photo-fallback .hint {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      direction: ltr;
+      line-height: 1.65;
+    }
+
+    .photo-fallback code {
+      background: rgba(184, 148, 85, 0.16);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    /* Corner Rose Clusters on Oval Frame (Image 3) */
+    .oval-rose {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(96, 72, 36, 0.18));
+    }
+
+    .oval-rose.top-left {
+      top: -16px;
+      left: -24px;
+    }
+
+    .oval-rose.bottom-right {
+      bottom: -14px;
+      right: -24px;
+      transform: rotate(180deg);
+    }
+
+    .story-caption {
+      position: relative;
+      z-index: 2;
+      margin-top: 28px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.75rem, 6.2vw, 2.2rem);
+      color: #a98648;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.95);
+    }
+
+    /* ========== SECTION 4: ULTRA-LUXURY VENUE & GOOGLE MAPS ========== */
+    .venue-section {
+      position: relative;
+      background: linear-gradient(180deg, #fdfaf5 0%, #f6efe3 50%, #fdfaf5 100%);
+      padding: 46px 18px 34px;
+      text-align: center;
+    }
+
+    .venue-royal-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, #fffdf9 0%, #f7efe2 100%);
+      border-radius: 30px;
+      border: 1.6px solid rgba(184, 148, 85, 0.52);
+      box-shadow:
+        0 20px 50px rgba(92, 68, 34, 0.14),
+        inset 0 0 0 6px rgba(255, 253, 248, 0.8),
+        inset 0 0 0 7.5px rgba(184, 148, 85, 0.26);
+      padding: 52px 18px 34px;
+      overflow: hidden;
+    }
+
+    .venue-corner-rose {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      pointer-events: none;
+      opacity: 0.92;
+      z-index: 1;
+    }
+
+    .venue-corner-rose.top-left {
+      top: -10px;
+      left: -10px;
+    }
+
+    .venue-corner-rose.bottom-right {
+      bottom: -10px;
+      right: -10px;
+      transform: rotate(180deg);
+    }
+
+    .venue-pin-crest {
+      position: relative;
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      margin: -22px auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e7d0a0 0%, #b89455 55%, #8f6b2f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fffdf8;
+      box-shadow: 0 10px 24px rgba(143, 107, 47, 0.34), 0 0 0 5px rgba(255, 252, 246, 0.95);
+    }
+
+    .venue-eyebrow-en {
+      position: relative;
+      z-index: 2;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+      direction: ltr;
+    }
+
+    .venue-title {
+      position: relative;
+      z-index: 2;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 2.18rem;
+      color: #9e7b3d;
+      margin-bottom: 8px;
+    }
+
+    .venue-address {
+      position: relative;
+      z-index: 2;
+      font-family: 'Amiri', serif;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      max-width: 360px;
+      margin: 0 auto 14px;
+    }
+
+    .venue-time-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px; max-width: 100%; box-sizing: border-box;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid rgba(184, 148, 85, 0.45);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      direction: ltr;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(105, 82, 46, 0.08);
+    }
+
+    .map-gold-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 390px;
+      margin: 0 auto 24px;
+      padding: 10px;
+      border-radius: 195px 195px 26px 26px;
+      background: linear-gradient(150deg, #f3e3be 0%, #b89455 36%, #ebd5a6 66%, #8f6b2f 100%);
+      box-shadow:
+        0 24px 48px rgba(84, 62, 30, 0.22),
+        0 0 0 1px rgba(184, 148, 85, 0.32),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    }
+
+    .map-inner-molding {
+      padding: 5px;
+      border-radius: 186px 186px 20px 20px;
+      background: rgba(255, 252, 246, 0.9);
+      border: 1px solid rgba(184, 148, 85, 0.38);
+    }
+
+    .map-frame {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      border-radius: 180px 180px 16px 16px;
+      overflow: hidden;
+      background: #efe7d9;
+      box-shadow: inset 0 0 24px rgba(96, 72, 36, 0.14);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: sepia(0.24) saturate(0.86) contrast(1.04) brightness(0.99);
+      transition: filter 0.45s ease;
+    }
+
+    .map-frame:hover iframe {
+      filter: none;
+    }
+
+    .map-floating-bar {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(58, 46, 32, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 200, 151, 0.52);
+      color: #fffaf0;
+      box-shadow: 0 8px 20px rgba(32, 24, 14, 0.28);
+      pointer-events: none;
+      max-width: calc(100% - 20px);
+    }
+
+    .map-bar-name {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: #f3dfb3;
+    }
+
+    .map-bar-time {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #f7efe0;
+      direction: ltr;
+    }
+
+    .venue-actions-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .directions-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 26px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(110deg, #a88240 0%, #d1b275 48%, #9b7635 100%);
+      background-size: 220% 100%;
+      color: #fffdf9;
+      text-decoration: none;
+      font-family: 'Amiri', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(143, 107, 47, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: goldShimmer 4.5s ease-in-out infinite;
+    }
+
+    .copy-addr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(184, 148, 85, 0.6);
+      background: rgba(255, 253, 248, 0.94);
+      color: var(--gold-dark);
+      font-family: 'Amiri', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(105, 82, 46, 0.08);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .copy-addr-btn:hover {
+      background: #f3e8d7;
+      transform: translateY(-2px);
+    }
+
+    @keyframes goldShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .directions-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(143, 107, 47, 0.42);
+    }
+
+    /* ========== SECTION 5: DEAR GUESTS CARD (Image 4 bottom) ========== */
+    .guests-section {
+      padding: 24px 20px 30px;
+      background: #fdfaf5;
+    }
+
+    .guests-card {
+      background: #f6f1eb;
+      border-radius: 14px;
+      padding: 46px 24px 48px;
+      text-align: center;
+    }
+
+    .clover-icon {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 18px;
+      color: #a98648;
+    }
+
+    .guests-heading {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 2.15rem;
+      color: #a98648;
+      margin-bottom: 20px;
+    }
+
+    .guests-line {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      line-height: 2;
+      color: var(--ink);
+    }
+
+    /* ========== SECTION 6: CLOSING CARD (Image 5) ========== */
+    .closing-section {
+      padding: 26px 18px 116px;
+      background: linear-gradient(180deg, #fdfaf5 0%, #f6efe2 100%);
+    }
+
+    .closing-card {
+      position: relative;
+      background: #fdfaf4;
+      border-radius: 26px;
+      border: 1.4px solid rgba(184, 148, 85, 0.42);
+      padding: 78px 24px 76px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(95, 74, 42, 0.08);
+    }
+
+    .closing-rose {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      pointer-events: none;
+    }
+
+    .closing-rose.top-left {
+      top: -10px;
+      left: -10px;
+    }
+
+    .closing-rose.bottom-right {
+      bottom: -10px;
+      right: -10px;
+      transform: rotate(180deg);
+    }
+
+    .closing-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(2.1rem, 8vw, 2.65rem);
+      color: #a98648;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .closing-names-en {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.35rem, 8.8vw, 3.05rem);
+      color: #8f6b2f;
+      direction: ltr;
+      line-height: 1.2;
+      position: relative;
+      z-index: 2;
+    }
+
+    .closing-names-ar {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.45rem;
+      color: #a98648;
+      margin-top: 4px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .closing-footer {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .replay-btn {
+      border: 1px solid rgba(184, 148, 85, 0.5);
+      background: rgba(255, 252, 246, 0.92);
+      color: var(--gold-dark);
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .replay-btn:hover {
+      background: #efe3cf;
+      transform: translateY(-1px);
+    }
+
+    /* ========== FLOATING VINYL MUSIC PLAYER (Images 3, 4, 5) ========== */
+    .music-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 16px;
+      right: 16px;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    .vinyl-btn, .play-btn {
+      pointer-events: auto;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(72, 52, 24, 0.22);
+      transition: transform 0.25s ease;
+    }
+
+    .vinyl-btn:hover, .play-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .vinyl-btn {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid rgba(184, 148, 85, 0.45);
+      padding: 4px;
+    }
+
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #161310 0px,
+          #161310 2px,
+          #2c2620 3px,
+          #161310 4px
+        );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinDisc 5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.playing {
+      animation-play-state: running;
+    }
+
+    .vinyl-disc::after {
+      content: '';
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #28211b 0%, #28211b 28%, #cfa960 30%, #9b7635 100%);
+      border: 1.5px solid #edd6a8;
+    }
+
+    .eq-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d7b671, #a47f3b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      height: 7px;
+      background: #fffdf9;
+      border-radius: 2px;
+    }
+
+    .eq-badge.playing .eq-bar:nth-child(1) { animation: eqAnim 0.65s ease-in-out infinite; }
+    .eq-badge.playing .eq-bar:nth-child(2) { animation: eqAnim 0.65s ease-in-out infinite 0.18s; }
+    .eq-badge.playing .eq-bar:nth-child(3) { animation: eqAnim 0.65s ease-in-out infinite 0.34s; }
+
+    @keyframes eqAnim {
+      0%, 100% { height: 4px; }
+      50% { height: 11px; }
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.96);
+      border: 2px solid rgba(184, 148, 85, 0.5);
+      color: var(--gold-dark);
+    }
+
+    /* Non-blocking Toast */
+    #toast {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(71, 61, 49, 0.94);
+      color: #fffaf0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Amiri', sans-serif;
+      font-size: 0.96rem;
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Background Song (Place mm.mp3 in the same folder) -->
+  <audio id="bgMusic" src="mm.mp3" loop autoplay preload="auto"></audio>
+
+  <!-- Floating White Rose Petals Layer -->
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <!-- Shared SVG Rose Definitions -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <radialGradient id="ivoryRoseGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fffdf9"/>
+        <stop offset="65%" stop-color="#f3e9d8"/>
+        <stop offset="100%" stop-color="#dfc9a6"/>
+      </radialGradient>
+      <linearGradient id="goldLeafGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e5cb94"/>
+        <stop offset="55%" stop-color="#b89455"/>
+        <stop offset="100%" stop-color="#8b692e"/>
+      </linearGradient>
+      <g id="cornerRoseCluster">
+        <!-- Gold botanical stems & leaves -->
+        <path d="M18 118 C18 76, 30 34, 68 18" stroke="#b89455" stroke-width="1.3" fill="none"/>
+        <path d="M118 18 C76 18, 36 30, 18 68" stroke="#b89455" stroke-width="1.3" fill="none"/>
+        <ellipse cx="22" cy="96" rx="10" ry="4.8" transform="rotate(-40 22 96)" fill="url(#goldLeafGrad)" opacity="0.88"/>
+        <ellipse cx="32" cy="70" rx="11" ry="5" transform="rotate(-55 32 70)" fill="url(#goldLeafGrad)" opacity="0.82"/>
+        <ellipse cx="14" cy="64" rx="9" ry="4.2" transform="rotate(24 14 64)" fill="url(#goldLeafGrad)" opacity="0.72"/>
+        <ellipse cx="96" cy="22" rx="10" ry="4.8" transform="rotate(18 96 22)" fill="url(#goldLeafGrad)" opacity="0.88"/>
+        <ellipse cx="70" cy="30" rx="11" ry="5" transform="rotate(36 70 30)" fill="url(#goldLeafGrad)" opacity="0.82"/>
+        <ellipse cx="64" cy="14" rx="9" ry="4.2" transform="rotate(-14 64 14)" fill="url(#goldLeafGrad)" opacity="0.72"/>
+        <!-- Main Rose -->
+        <g transform="translate(46, 46)">
+          <circle r="21" fill="url(#ivoryRoseGrad)" stroke="#d0b68c" stroke-width="0.9"/>
+          <path d="M-13 -4 C-9 -14, 9 -14, 13 -4 C15 7, 5 14, -4 13 C-12 11, -15 2, -13 -4 Z" fill="#fffdf8" stroke="#cbb084" stroke-width="0.8"/>
+          <path d="M-7 -2 C-5 -8, 5 -8, 7 -2 C8 4, 3 8, -3 7 C-7 6, -8 1, -7 -2 Z" fill="#f3e2c4" stroke="#b99860" stroke-width="0.8"/>
+        </g>
+        <!-- Small bud left -->
+        <g transform="translate(22, 68) scale(0.68)">
+          <circle r="18" fill="url(#ivoryRoseGrad)" stroke="#d0b68c" stroke-width="0.9"/>
+          <path d="M-10 -3 C-7 -11, 7 -11, 10 -3 C11 5, 4 10, -3 9 C-9 8, -11 1, -10 -3 Z" fill="#fffdf8" stroke="#c8ab7d" stroke-width="0.8"/>
+        </g>
+        <!-- Small bud top -->
+        <g transform="translate(72, 22) scale(0.64)">
+          <circle r="18" fill="url(#ivoryRoseGrad)" stroke="#d0b68c" stroke-width="0.9"/>
+          <path d="M-10 -3 C-7 -11, 7 -11, 10 -3 C11 5, 4 10, -3 9 C-9 8, -11 1, -10 -3 Z" fill="#fffdf8" stroke="#c8ab7d" stroke-width="0.8"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="invitation-shell">
+
+    <!-- ========== SECTION 1: WHITE ROSE WREATH + VEIL BOW COVER (Images 1 & 2) ========== -->
+    <section class="hero-stage" id="heroStage" aria-label="دعوة زفاف شهاب وسهيلة">
+      <img
+        class="hero-bg-img"
+        src="bg-wreath.jpg"
+        alt="إطار ورود بيضاء ولؤلؤ"
+      />
+
+      <!-- Content revealed inside the oval frame -->
+      <div class="hero-oval-content">
+        <div class="hero-eyebrow-ar">حفل زفاف</div>
+        <div class="hero-couple-name">Shehab</div>
+        <div class="hero-amp">&amp;</div>
+        <div class="hero-couple-name">Sohila</div>
+        <div class="hero-date-divider">
+          <span class="line"></span>
+          <span class="dot"></span>
+          <span class="line"></span>
+        </div>
+        <div class="hero-date-ar">السبت ٣٠ يناير ٢٠٢٧</div>
+        <div class="hero-date-en">Saturday<br />30 January 2027</div>
+      </div>
+
+      <!-- Subtle scroll indicator after opening -->
+      <div class="hero-scroll-hint">
+        <span>Scroll Down</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </div>
+
+      <!-- Sheer Organza Veil + Interactive Satin Bow (Image 1) -->
+      <div class="veil-cover" id="veilCover">
+        <div class="veil-half veil-left"></div>
+        <div class="veil-half veil-right"></div>
+        <div class="veil-gather-sheen"></div>
+        <div class="ribbon-strap left"></div>
+        <div class="ribbon-strap right"></div>
+
+        <button class="bow-trigger" id="bowOpenBtn" type="button" aria-label="اضغط على الفيونكة لفتح الدعوة">
+          <img class="bow-real-img" src="bow.png" alt="فيونكة زفاف حريرية بالورود البيضاء" />
+        </button>
+
+        <button class="open-pill-btn" id="openPillBtn" type="button">المسوا لفتح الدعوة</button>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 2: COUNTDOWN TIMER (Image 3 Top, English) ========== -->
+    <section class="countdown-section reveal">
+      <div class="countdown-frame" id="countdownFrame">
+        <div class="cd-cell">
+          <div class="cd-num" id="cdDays">00</div>
+          <div class="cd-lbl">Days</div>
+        </div>
+        <div class="cd-cell">
+          <div class="cd-num" id="cdHours">00</div>
+          <div class="cd-lbl">Hours</div>
+        </div>
+        <div class="cd-cell">
+          <div class="cd-num" id="cdMinutes">00</div>
+          <div class="cd-lbl">Minutes</div>
+        </div>
+        <div class="cd-cell">
+          <div class="cd-num" id="cdSeconds">00</div>
+          <div class="cd-lbl">Seconds</div>
+        </div>
+      </div>
+      <div class="cd-arrived" id="cdArrived">It's Our Wedding Day!</div>
+    </section>
+
+    <!-- ========== SECTION 3: OVAL GOLD PHOTO FRAME (Image 3 Bottom, sm.jpg) ========== -->
+    <section class="pearl-photo-section reveal">
+      <img
+        class="pearl-photo-bg"
+        src="bg-pearl.jpg"
+        alt=""
+      />
+      <div class="pearl-photo-overlay"></div>
+
+      <div class="oval-frame-wrap">
+        <svg class="oval-rose top-left" viewBox="0 0 130 130" fill="none">
+          <use href="#cornerRoseCluster"/>
+        </svg>
+        <div class="oval-gold-ring">
+          <div class="oval-photo-inner">
+            <img id="couplePhoto" src="sm.jpg" alt="Shehab and Sohila" />
+            <div class="photo-fallback" id="photoFallback">
+              <div class="monogram">S &amp; S</div>
+              <div class="hint">
+                Place your photo named <code>sm.jpg</code><br />
+                in the same folder as this page
+              </div>
+            </div>
+          </div>
+        </div>
+        <svg class="oval-rose bottom-right" viewBox="0 0 130 130" fill="none">
+          <use href="#cornerRoseCluster"/>
+        </svg>
+      </div>
+
+      <div class="story-caption">ومعًا تبدأ حكايتنا</div>
+    </section>
+
+    <!-- ========== SECTION 4: ULTRA-LUXURY GOOGLE MAPS & DIRECTIONS ========== -->
+    <section class="venue-section reveal">
+      <div class="venue-royal-card">
+        <svg class="venue-corner-rose top-left" viewBox="0 0 130 130" fill="none">
+          <use href="#cornerRoseCluster"/>
+        </svg>
+        <svg class="venue-corner-rose bottom-right" viewBox="0 0 130 130" fill="none">
+          <use href="#cornerRoseCluster"/>
+        </svg>
+
+        <div class="venue-pin-crest">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+
+        <div class="venue-eyebrow-en">Wedding Location</div>
+        <h2 class="venue-title">دار مناسبات النخيل</h2>
+        <p class="venue-address">
+          التجمع الأول، امتداد محور شارع ذاكر حسين،<br />
+          بجوار أكاديمية الشرطة، القاهرة الجديدة
+        </p>
+        <div class="venue-time-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>7:00 PM &ndash; 11:00 PM</span>
+        </div>
+
+        <div class="map-gold-shell">
+          <div class="map-inner-molding">
+            <div class="map-frame">
+              <iframe
+                title="موقع دار مناسبات النخيل على خرائط جوجل"
+                src="https://maps.google.com/maps?q=3C3J%2B8W3+New+Cairo+Egypt&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+              <div class="map-floating-bar">
+                <span class="map-bar-name">دار مناسبات النخيل</span>
+                <span class="map-bar-time">7:00 PM &ndash; 11:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="venue-actions-row">
+          <a class="directions-btn" href="https://share.google/ZldS0VvQp1WrxshZI" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+            </svg>
+            <span>الاتجاهات إلى الحفل</span>
+          </a>
+          <button class="copy-addr-btn" id="copyAddrBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>نسخ العنوان</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 5: DEAR GUESTS CARD (Image 4 Bottom) ========== -->
+    <section class="guests-section reveal">
+      <div class="guests-card">
+        <svg class="clover-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 27 C19 27, 13 24, 13 18 C13 13, 17 10, 21 12 C19 7, 29 7, 27 12 C31 10, 35 13, 35 18 C35 24, 29 27, 24 27 Z"/>
+          <path d="M24 27 C24 33, 21 37, 17 40 L31 40 C27 37, 24 33, 24 27 Z"/>
+        </svg>
+        <h2 class="guests-heading">لضيوفنا الأعزاء</h2>
+        <p class="guests-line">حضوركم يشرّفنا ويسعد قلوبنا</p>
+        <p class="guests-line">نرجو الوصول قبل بدء الحفل بوقت كافٍ</p>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 6: CLOSING CARD (Image 5) ========== -->
+    <section class="closing-section reveal">
+      <div class="closing-card">
+        <svg class="closing-rose top-left" viewBox="0 0 130 130" fill="none">
+          <use href="#cornerRoseCluster"/>
+        </svg>
+
+        <h2 class="closing-title">بكم تكتمل فرحتنا</h2>
+        <div class="closing-names-en">Shehab &amp; Sohila</div>
+        <div class="closing-names-ar">شهاب وسهيلة</div>
+
+        <svg class="closing-rose bottom-right" viewBox="0 0 130 130" fill="none">
+          <use href="#cornerRoseCluster"/>
+        </svg>
+      </div>
+
+      <div class="closing-footer">
+        <button class="replay-btn" id="replayBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+          <span>إعادة عرض الدعوة</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========== FLOATING SPINNING VINYL MUSIC PLAYER ========== -->
+  <div class="music-bar">
+    <button class="vinyl-btn" id="vinylBtn" type="button" aria-label="تشغيل أو إيقاف الأغنية">
+      <span class="vinyl-disc" id="vinylDisc"></span>
+      <span class="eq-badge" id="eqBadge">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
+    </button>
+
+    <button class="play-btn" id="playBtn" type="button" aria-label="تشغيل أو إيقاف الموسيقى">
+      <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="7,4 20,12 7,20"/>
+      </svg>
+      <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+        <rect x="6" y="4" width="4" height="16" rx="1"/>
+        <rect x="14" y="4" width="4" height="16" rx="1"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const heroStage = document.getElementById('heroStage');
+      const bowOpenBtn = document.getElementById('bowOpenBtn');
+      const openPillBtn = document.getElementById('openPillBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const petalsLayer = document.getElementById('petals-layer');
+      const couplePhoto = document.getElementById('couplePhoto');
+      const photoFallback = document.getElementById('photoFallback');
+      const bgMusic = document.getElementById('bgMusic');
+      const vinylBtn = document.getElementById('vinylBtn');
+      const vinylDisc = document.getElementById('vinylDisc');
+      const eqBadge = document.getElementById('eqBadge');
+      const playBtn = document.getElementById('playBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const toastEl = document.getElementById('toast');
+
+      let isOpened = false;
+      let isPlaying = false;
+      let petalTimer = null;
+      let toastTimer = null;
+      let musicUnlocked = false;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
+
+      /* Handle sm.jpg fallback smoothly */
+      function activatePhotoFallback() {
+        couplePhoto.style.display = 'none';
+        photoFallback.classList.add('active');
+      }
+      couplePhoto.addEventListener('error', activatePhotoFallback);
+      if (couplePhoto.complete && couplePhoto.naturalWidth === 0) {
+        activatePhotoFallback();
+      }
+
+      /* Music Player Sync + Autoplay on entry & first touch */
+      function setMusicUI(playing) {
+        isPlaying = playing;
+        vinylDisc.classList.toggle('playing', playing);
+        eqBadge.classList.toggle('playing', playing);
+        playIcon.style.display = playing ? 'none' : 'block';
+        pauseIcon.style.display = playing ? 'block' : 'none';
+      }
+
+      function attemptAutoplay(showMsgOnFail) {
+        const p = bgMusic.play();
+        if (p !== undefined) {
+          p.then(() => {
+            musicUnlocked = true;
+            setMusicUI(true);
+          }).catch(() => {
+            setMusicUI(false);
+            if (showMsgOnFail) {
+              showToast('ضع ملف الأغنية باسم mm.mp3 في نفس مجلد الصفحة');
+            }
+          });
+        }
+      }
+
+      bgMusic.addEventListener('play', () => setMusicUI(true));
+      bgMusic.addEventListener('pause', () => setMusicUI(false));
+
+      // Attempt immediate autoplay as soon as page loads
+      attemptAutoplay(false);
+
+      // Backup: start immediately on the user's very first gesture anywhere
+      function unlockOnFirstGesture() {
+        if (!musicUnlocked && !isPlaying) {
+          attemptAutoplay(false);
+        }
+      }
+      document.addEventListener('pointerdown', unlockOnFirstGesture, { once: true, passive: true });
+      document.addEventListener('touchstart', unlockOnFirstGesture, { once: true, passive: true });
+
+      function toggleMusic() {
+        if (isPlaying) {
+          bgMusic.pause();
+          setMusicUI(false);
+        } else {
+          attemptAutoplay(true);
+        }
+      }
+
+      vinylBtn.addEventListener('click', toggleMusic);
+      playBtn.addEventListener('click', toggleMusic);
+
+      /* Creative Sparkle Burst around the Bow */
+      function spawnSparkBurst(cx, cy) {
+        for (let i = 0; i < 24; i++) {
+          const spark = document.createElement('span');
+          spark.className = 'spark-burst';
+          const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
+          const dist = 65 + Math.random() * 145;
+          spark.style.left = cx + 'px';
+          spark.style.top = cy + 'px';
+          spark.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          spark.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 1200);
+        }
+      }
+
+      /* Floating White Rose Petals */
+      function spawnPetal() {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        const size = 12 + Math.random() * 14;
+        petal.style.width = size + 'px';
+        petal.style.height = (size * 0.78) + 'px';
+        petal.style.left = (Math.random() * 100) + '%';
+        petal.style.setProperty('--drift-x', (-65 + Math.random() * 130) + 'px');
+        petal.style.setProperty('--rot', (160 + Math.random() * 340) + 'deg');
+        const duration = 6.5 + Math.random() * 5.5;
+        petal.style.animationDuration = duration + 's';
+        petalsLayer.appendChild(petal);
+        setTimeout(() => petal.remove(), duration * 1000 + 200);
+      }
+
+      function startPetals() {
+        // Initial shower right as curtains open
+        for (let i = 0; i < 10; i++) {
+          setTimeout(spawnPetal, i * 180);
+        }
+        if (petalTimer) clearInterval(petalTimer);
+        petalTimer = setInterval(spawnPetal, 1250);
+      }
+
+      /* Open Invitation Sequence */
+      function openInvitation(evt) {
+        if (isOpened) return;
+        isOpened = true;
+
+        // Play music immediately on tap
+        attemptAutoplay(false);
+
+        // Spark burst from bow center
+        const rect = bowOpenBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        spawnSparkBurst(cx, cy);
+
+        // Untie bow & part sheer organza veil
+        heroStage.classList.add('opening');
+        startPetals();
+
+        setTimeout(() => {
+          heroStage.classList.add('opened');
+          document.body.classList.remove('locked');
+          observeScrollSections();
+        }, 2400);
+      }
+
+      function replayInvitation() {
+        isOpened = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        heroStage.classList.remove('opening', 'opened');
+        document.body.classList.add('locked');
+      }
+
+      bowOpenBtn.addEventListener('click', openInvitation);
+      openPillBtn.addEventListener('click', openInvitation);
+      replayBtn.addEventListener('click', replayInvitation);
+
+      /* Scroll Reveal Observer */
+      function observeScrollSections() {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('in-view'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        els.forEach((el) => observer.observe(el));
+      }
+
+      /* Countdown Timer in English -> January 30, 2027 7:00 PM (UTC+2) */
+      const targetTime = new Date('2027-01-30T19:00:00+02:00').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const countdownFrame = document.getElementById('countdownFrame');
+      const cdArrived = document.getElementById('cdArrived');
+
+      function pad(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+      }
+
+      function tickCountdown() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          countdownFrame.style.display = 'none';
+          cdArrived.style.display = 'block';
+          return;
+        }
+        cdDays.textContent = pad(diff / 86400000);
+        cdHours.textContent = pad((diff / 3600000) % 24);
+        cdMinutes.textContent = pad((diff / 60000) % 60);
+        cdSeconds.textContent = pad((diff / 1000) % 60);
+      }
+
+
+      const copyAddrBtn = document.getElementById('copyAddrBtn');
+      const venueFullAddr = 'دار مناسبات النخيل، التجمع الأول، امتداد محور شارع ذاكر حسين، بجوار أكاديمية الشرطة، القاهرة الجديدة';
+      if (copyAddrBtn) {
+        copyAddrBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(venueFullAddr).then(() => {
+              showToast('تم نسخ عنوان القاعة بنجاح');
+            }).catch(() => fallbackCopy(venueFullAddr));
+          } else {
+            fallbackCopy(venueFullAddr);
+          }
+        });
+      }
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        showToast('تم نسخ عنوان القاعة بنجاح');
+      }
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
