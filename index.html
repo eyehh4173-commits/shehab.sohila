@@ -1457,8 +1457,8 @@
     .closing-crest {
       position: relative;
       z-index: 2;
-      width: 68px;
-      height: 68px;
+      width: 82px;
+      height: 82px;
       margin: 0 auto 18px;
       border-radius: 50%;
       border: 1.4px solid rgba(184, 148, 85, 0.58);
@@ -1468,7 +1468,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'Great Vibes', cursive;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       color: #9e7b3d;
       direction: ltr;
     }
@@ -1561,6 +1561,109 @@
         background-color: #fffdf9 !important;
         color: #8c6b32 !important;
       }
+    }
+
+  
+    /* ========== SAMSUNG INTERNET & ANDROID FORCE-DARK SHIELD ========== */
+    /* Linear-gradient backgrounds prevent Samsung Internet from auto-inverting colors */
+    html, body {
+      background-image: linear-gradient(#f3ede3, #f3ede3) !important;
+      filter: none !important;
+      -webkit-filter: none !important;
+      -webkit-text-fill-color: #473d31;
+    }
+
+    .invitation-shell {
+      background-image: linear-gradient(#faf7f2, #faf7f2) !important;
+    }
+
+    .countdown-section {
+      background-image: linear-gradient(180deg, #faf6ef, #fdfaf4) !important;
+    }
+
+    .countdown-frame {
+      background-image: linear-gradient(#fdfaf4, #fdfaf4) !important;
+    }
+
+    .venue-section {
+      background-image: linear-gradient(180deg, #fdfaf5, #f6efe3, #fdfaf5) !important;
+    }
+
+    .venue-royal-card {
+      background-image: linear-gradient(#fffdf9, #f7efe2) !important;
+    }
+
+    .guests-section {
+      background-image: linear-gradient(#fdfaf5, #fdfaf5) !important;
+    }
+
+    .guests-card {
+      background-image: linear-gradient(#f6f1eb, #f6f1eb) !important;
+    }
+
+    .closing-section {
+      background-image: linear-gradient(180deg, #fdfaf5, #f6efe2) !important;
+    }
+
+    .closing-card {
+      background-image: linear-gradient(#fdfaf4, #fdfaf4) !important;
+    }
+
+    /* Lock explicit text fill colors against Samsung auto-dark text inversion */
+    .hero-eyebrow-ar,
+    .story-caption,
+    .guests-heading,
+    .closing-title,
+    .cd-num,
+    .cd-heading-ar,
+    .venue-title,
+    .closing-names-ar {
+      -webkit-text-fill-color: #a98648 !important;
+      color: #a98648 !important;
+    }
+
+    .hero-couple-name,
+    .closing-names-en,
+    .closing-crest {
+      -webkit-text-fill-color: #8f6b2f !important;
+      color: #8f6b2f !important;
+    }
+
+    .hero-date-ar,
+    .guests-line,
+    .venue-address,
+    .hero-date-en,
+    .cd-lbl {
+      -webkit-text-fill-color: #4f4335 !important;
+    }
+
+    .directions-btn {
+      -webkit-text-fill-color: #fffdf9 !important;
+      color: #fffdf9 !important;
+    }
+
+    .open-pill-btn {
+      background-image: linear-gradient(#f7f0e0, #f3e9d4) !important;
+      -webkit-text-fill-color: #6b542b !important;
+      color: #6b542b !important;
+    }
+
+    .copy-addr-btn,
+    .calendar-pill-btn,
+    .replay-btn,
+    .play-btn,
+    .vinyl-btn {
+      background-image: linear-gradient(#fffdf9, #f9f3e8) !important;
+      -webkit-text-fill-color: #8c6b32 !important;
+      color: #8c6b32 !important;
+    }
+
+    .map-bar-name {
+      -webkit-text-fill-color: #f3dfb3 !important;
+    }
+
+    .map-bar-time {
+      -webkit-text-fill-color: #f7efe0 !important;
     }
 
   </style>
@@ -1728,7 +1831,7 @@
           <div class="oval-photo-inner">
             <img id="couplePhoto" src="sm.jpg" alt="Shehab and Sohila" />
             <div class="photo-fallback" id="photoFallback">
-              <div class="monogram">S &amp; S</div>
+              <div class="monogram">Sh &amp; S</div>
               <div class="hint">
                 Place your photo named <code>sm.jpg</code><br />
                 in the same folder as this page
@@ -1833,7 +1936,7 @@
           <use href="#cornerRoseCluster"/>
         </svg>
 
-        <div class="closing-crest">S&amp;S</div>
+        <div class="closing-crest">Sh&amp;S</div>
         <h2 class="closing-title">بكم تكتمل فرحتنا</h2>
         <div class="closing-names-en">Shehab &amp; Sohila</div>
         <div class="closing-names-ar">شهاب وسهيلة</div>
